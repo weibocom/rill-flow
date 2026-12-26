@@ -117,8 +117,8 @@ public class FunctionTaskDispatcher implements DAGDispatcher {
 
         DispatcherExtension protocolDispatcher = protocolDispatcherMap.get(resource.getSchemeProtocol());
         if (protocolDispatcher == null) {
-            log.warn("handle function scheme protocol:{} do not support", resource.getSchemeProtocol());
-            throw new TaskException(BizError.ERROR_PROCESS_FAIL.getCode(), "handle functionPattern protocol: " + resource.getSchemeProtocol() + "do not support");
+            log.warn("handle function scheme protocol:{} is not supported", resource.getSchemeProtocol());
+            throw new TaskException(BizError.ERROR_PROCESS_FAIL.getCode(), "handle functionPattern protocol: " + resource.getSchemeProtocol() + " is not supported");
         }
         return protocolDispatcher.handle(resource, dispatchInfo);
     }
