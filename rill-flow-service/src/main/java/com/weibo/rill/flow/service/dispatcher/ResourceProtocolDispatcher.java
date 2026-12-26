@@ -46,8 +46,8 @@ public class ResourceProtocolDispatcher implements DispatcherExtension {
 
         ResourceDispatcher resourceDispatcher = resourceDispatcherMap.get(baseResource.getCategory());
         if (resourceDispatcher == null) {
-            log.warn("function resource category:{} do not support", baseResource.getCategory());
-            throw new TaskException(BizError.ERROR_PROCESS_FAIL.getCode(), "function resource category: " + baseResource.getCategory() + "do not support");
+            log.warn("function resource category:{} is not supported", baseResource.getCategory());
+            throw new TaskException(BizError.ERROR_PROCESS_FAIL.getCode(), "function resource category: " + baseResource.getCategory() + " is not supported");
         }
         return resourceDispatcher.dispatch(dispatchInfo);
     }
